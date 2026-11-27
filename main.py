@@ -16,6 +16,15 @@ SENTENCE = (
 
 
 def main() -> None:
+    # Self-check against the gate in RULES.txt: the file must be UTF-8 text
+    # of 1 to 200 characters, not only white space. Fail loudly here rather
+    # than ever writing an invalid entry for the grader to refuse.
+    if not (1 <= len(SENTENCE) <= 200):
+        raise ValueError(
+            f"entry sentence is {len(SENTENCE)} characters, outside 1-200"
+        )
+    if not SENTENCE.strip():
+        raise ValueError("entry sentence is only white space")
     out_dir = "/output"
     # Never remove the output directory itself: only its contents.
     os.makedirs(out_dir, exist_ok=True)
